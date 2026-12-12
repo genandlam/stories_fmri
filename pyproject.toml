@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stories-fmri"
+version = "0.1.0"
+description = "Voxelwise encoding, converter, and converted models for the LeBel et al. natural-language-listening fMRI dataset (ds003020), with pycortex flatmap rendering."
+readme = "README.md"
+requires-python = ">=3.9,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "Genevieve Lam" }]
+
+# Core runtime deps (rendering + analysis). Versions match requirements.txt,
+# the validated environment. numpy pinned <2 for pycortex / PyTables compatibility.
+dependencies = [
+    "numpy<2",
+    "scipy==1.15.3",
+    "h5py==3.13.0",
+    "tables==3.10.2",
+    "matplotlib==3.7.3",
+    "nibabel==5.3.2",
+    "scikit-learn==1.6.1",
+    "joblib==1.5.1",
+    "pycortex==1.2.11",
+    "voxelwise_tutorials==0.2.3",
+    "himalaya==0.4.6",
+]
+
+[project.optional-dependencies]
+# GPU training backend for himalaya (KernelRidgeCV via torch_cuda). Not needed
+# for flatmap rendering or the semantics-recovery analysis. Install with:
+#   pip install -e ".[gpu]"
+gpu = ["torch==2.7.0"]
+
+[tool.setuptools]
+# Keep the existing flat imports working: `from utils...`, `from config...`,
+# and `import feature / train_models / compare / create_sess`.
+# Static assets in em_data/ are read by filesystem path (config.dir.EM_DATA_DIR),
+# so they are not packaged here; an editable install keeps them in place.
+packages = ["utils", "config"]
+py-modules = ["feature", "train_models", "compare", "create_sess"]

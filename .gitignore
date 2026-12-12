@@ -10,3 +10,24 @@ __pycache__/
 .ipynb_checkpoints/
 *.npz
 
+# Virtual environments (created locally; thousands of files each)
+.cortex-venv/
+.datalad-venv/
+.venv/
+venv/
+env/
+
+# Downloaded dataset: ds003020 ~31 GB, git-annex managed (do not commit)
+data/
+
+# Packaging / build artifacts
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# OS / editor cruft
+.DS_Store
+.vscode/
+*.swp
+
